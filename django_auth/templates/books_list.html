@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1 style="font-family: 'Georgia', serif; font-size: 3rem; color: #2c3e50; margin-bottom: 20px;">
+        Cărți
+    </h1>
+</div>
+
+<div class="mb-4 d-flex justify-content-center">
+    <form method="get" class="w-50 d-flex">
+        <input type="text" name="q" value="{{ query }}" class="form-control me-2" placeholder="Caută cărți după titlu, autor sau ISBN...">
+        <button class="btn btn-outline-primary">Caută</button>
+    </form>
+</div>
+
+{% if request.user.role == "admin" %}
+    <div class="text-center mb-4">
+        <a href="{% url 'book_create' %}" class="btn btn-outline-success">+ Adaugă Carte</a>
+    </div>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for book in books %}
+    <div class="col">
+        <div class="card h-100">
+          <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }}" style="height: 250px; width: 100%; object-fit: contain; background-color: #f8f9fa;">
+            <div class="card-body">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <p class="card-text"><strong>Autori:</strong>
+                    {% for author in book.authors.all %}
+                        {{ author.first_name }} {{ author.last_name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <p class="card-text"><strong>Gen:</strong> {{ book.genre.name }}</p>
+                <p class="card-text"><strong>ISBN:</strong> {{ book.isbn }}</p>
+                <p class="card-text"><strong>Film:</strong> {% if book.filmed %} 🎬 {{ book.movie_title }} {% else %} - {% endif %}</p>
+            </div>
+            {% if request.user.role == "admin" %}
+            <div class="card-footer text-center">
+                <a href="{% url 'book_update' book.pk %}" class="btn btn-outline-warning btn-sm me-2">Editează</a>
+                <a href="{% url 'book_delete' book.pk %}" class="btn btn-outline-danger btn-sm">Șterge</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center">Nu există cărți disponibile.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

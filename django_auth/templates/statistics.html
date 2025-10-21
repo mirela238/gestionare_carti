@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h1 style="font-family: 'Georgia', serif; font-size: 2.5rem; color: #2c3e50; text-align: center; margin-bottom: 10px;">
+    Statistici Biblioteca
+    </h1>
+    <p class="text-muted text-center mb-5" style="font-family: 'Georgia', serif; font-size: 1.1rem;">
+      Vizualizare interactivă a datelor despre genuri, țări și autori
+    </p>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title text-center" style="font-family: 'Georgia', serif;">Distribuția pe Genuri</h5>
+                    <canvas id="genreChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title text-center" style="font-family: 'Georgia', serif;">Autori pe Țări</h5>
+                    <canvas id="countryChart" height="150"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 mb-4">
+          <div class="card shadow-sm rounded-4">
+            <div class="card-body">
+              <h5 class="card-title text-center" style="font-family: 'Georgia', serif;">Autori: Cărți Solo & Coautori</h5>
+              <canvas id="authorChart" height="150"></canvas>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <div class="mt-4"> 
+        <a href="{% url 'export_statistics' 'xlsx' %}" class="btn btn-outline-success btn-lg">Export Excel</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+  new Chart(document.getElementById('genreChart'), {
+    type: 'bar',
+    data: {
+      labels: {{ genre_labels|safe }},
+      datasets: [{
+        label: 'Număr de cărți',
+        data: {{ genre_data|safe }},
+        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 1
+      }]
+    },
+    options: { 
+      responsive: true, 
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+
+  new Chart(document.getElementById('countryChart'), {
+    type: 'doughnut',
+    data: {
+      labels: {{ country_labels|safe }},
+      datasets: [{
+        data: {{ country_data|safe }},
+        backgroundColor: ['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+
+  new Chart(document.getElementById('authorChart'), {
+    type: 'bar',
+    data: {
+      labels: {{ author_labels|safe }},
+      datasets: [
+        {
+          label: 'Cărți solo',
+          data: {{ solo_data|safe }},
+          backgroundColor: 'rgba(255, 99, 132, 0.6)',
+          borderColor: 'rgba(255, 99, 132, 1)',
+          borderWidth: 1
+        },
+        {
+          label: 'Cărți coautor',
+          data: {{ co_data|safe }},
+          backgroundColor: 'rgba(75, 192, 192, 0.6)',
+          borderColor: 'rgba(75, 192, 192, 1)',
+          borderWidth: 1
+        }
+      ]
+    },
+    options: { 
+      responsive: true, 
+      plugins: { legend: { position: 'top' } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+</script>
+{% endblock %}

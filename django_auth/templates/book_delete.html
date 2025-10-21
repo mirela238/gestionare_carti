@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h1 style="font-family: 'Georgia', serif; font-size: 2.5rem; color: #2c3e50; margin-bottom: 20px;">
+        Ștergere Carte
+    </h1>
+
+    <p>Sigur vrei să ștergi cartea <strong>{{ book.title }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-danger">Da, șterge</button>
+        <a href="{% url 'books_list' %}" class="btn btn-outline-secondary">Anulează</a>
+    </form>
+</div>
+{% endblock %}

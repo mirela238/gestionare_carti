@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mb-4">
+  <h1 style="font-family: 'Georgia', serif; font-size: 3rem; color: #2c3e50; margin-bottom: 20px;">Detalii Autor</h1>
+</div>
+
+<div class="card mx-auto mb-4" style="max-width: 600px;">
+    <div class="card-body">
+        <p><strong>Prenume:</strong> {{ author.first_name }}</p>
+        <p><strong>Nume:</strong> {{ author.last_name }}</p>
+        <p><strong>Țară:</strong> {{ author.country.name }}</p>
+    </div>
+</div>
+
+<div class="mx-auto mb-4" style="max-width: 600px;">
+    <h4>Cărți</h4>
+    <ul class="list-group">
+        {% for book in author.books.all %}
+            <li class="list-group-item">{{ book.title }} ({{ book.isbn_full }})</li>
+        {% empty %}
+            <li class="list-group-item">Acest autor nu are cărți.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="text-center">
+    <a href="{% url 'author_update' author.id %}" class="btn btn-outline-warning me-2">Editează</a>
+    <a href="{% url 'author_list' %}" class="btn btn-outline-secondary">Înapoi</a>
+</div>
+{% endblock %}

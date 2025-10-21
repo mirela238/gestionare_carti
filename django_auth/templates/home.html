@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center" style="margin-top:50px;">
+    <h1 style="font-family: 'Georgia', serif; font-size: 3rem; color: #2c3e50; margin-bottom: 20px;">
+        Bun venit în Biblioteca 📚
+    </h1>
+    <p class="lead" style="font-family: 'Trebuchet MS', sans-serif; font-size: 1.5rem; color: #34495e;">
+        Gestionează autorii, cărțile și explorează baza de date a bibliotecii.
+    </p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'author_list' %}" class="btn btn-outline-primary btn-lg m-2">Vezi Autori</a>
+        <a href="{% url 'books_list' %}" class="btn btn-outline-success btn-lg m-2">Vezi Cărți</a>
+        {% if user.role == 'auditor' %}
+            <a href="{% url 'logs' %}" class="btn btn-outline-secondary btn-lg m-2">Vezi Log-uri</a>
+        {% endif %}
+        {% if user.role == 'admin' %}
+            <a href="{% url 'statistics' %}" class="btn btn-outline-secondary btn-lg m-2">Vezi Statistici</a>
+        {% endif %}
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg m-2">Conectare</a>
+        <a href="{% url 'signup' %}" class="btn btn-outline-secondary btn-lg m-2">Înregistrare</a>
+    {% endif %}
+</div>
+{% endblock %}

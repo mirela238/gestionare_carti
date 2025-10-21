@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mb-4">
+    <h1 style="font-family: 'Georgia', serif; font-size: 3rem; color: #2c3e50; margin-bottom: 20px;">Autori</h1>
+</div>
+
+<form method="GET" class="d-flex justify-content-center mb-4" action="{% url 'author_list' %}">
+    <input type="text" name="q" value="{{ query }}" class="form-control me-2" placeholder="Caută autori după nume sau țară..." style="max-width: 300px;">
+    <button class="btn btn-outline-primary" type="submit">Caută</button>
+</form>
+
+{% if user.role == 'admin' %}
+  <div class="text-center mb-3">
+    <a href="{% url 'author_create' %}" class="btn btn-outline-success">Adaugă Autor</a>
+  </div>
+{% endif %}
+
+<table class="table table-bordered table-hover text-center align-middle">
+  <thead class="table-dark">
+    <tr>
+      <th>Prenume</th>
+      <th>Nume</th>
+      <th>Țară</th>
+      {% if user.role == 'admin' %}
+        <th>Acțiuni</th>
+      {% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for author in authors %}
+    <tr>
+      <td>{{ author.first_name }}</td>
+      <td>{{ author.last_name }}</td>
+      <td>{{ author.country.name }}</td>
+      {% if user.role == 'admin' %}
+        <td>
+          <a href="{% url 'author_details' author.id %}" class="btn btn-outline-info btn-sm me-1">Vezi</a>
+          <a href="{% url 'author_update' author.id %}" class="btn btn-outline-warning btn-sm me-1">Editează</a>
+          <a href="{% url 'author_delete' author.id %}" class="btn btn-outline-danger btn-sm">Șterge</a>
+        </td>
+      {% endif %}
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4">Nu s-au găsit autori.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

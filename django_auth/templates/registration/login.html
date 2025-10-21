@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block page_container %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="card shadow-lg p-4 rounded-4" style="max-width: 400px; width: 100%;">
+    
+    <h1 class="text-center mb-4" 
+        style="font-family: 'Georgia', serif; font-size: 2.5rem; color: #2c3e50;">
+        Conectare
+    </h1>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="d-grid">
+        <button type="submit" class="btn btn-outline-primary btn-lg rounded-3">
+          Conectare
+        </button>
+      </div>
+    </form>
+    <div class="text-center mt-3">
+      <p class="mb-1">Nu ai cont? 
+        <a href="{% url 'signup' %}" class="btn btn-outline-success btn-sm rounded-3">
+          Creează cont
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
